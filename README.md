@@ -1,3 +1,43 @@
+> [!CAUTION]
+> # 📦 This project is archived
+>
+> **nativemem is unmaintained. The repository is read-only as of December 2026.**
+>
+> No new releases, fixes or compatibility updates will follow. Agent formats change often
+> (Claude Code, Codex, OpenCode and Pi all ship frequently), so **expect the sync adapters to drift
+> from current agent versions.** Do not run `sync --apply` against real agent homes without reading
+> the preview first, and prefer a sandbox (`scripts/demo-home.sh`).
+>
+> ## Why it was archived
+>
+> Every agent now has its own memory, instruction and MCP configuration, and they work well on their
+> own. Running a sync layer and an MCP hub on top of them added a second copy of the same context:
+> servers that agents already had were exposed twice, and each session started with more to read.
+> Keeping context small and managed per project, in each agent's native files, turned out to work
+> better than syncing it between agents.
+>
+> ## What stays available
+>
+> - The source code, wiki and design notes, under the MIT license. Fork freely.
+> - The [release downloads](https://github.com/efekurucay/nativemem/releases) and their checksums.
+> - Issues and pull requests are closed.
+>
+> ## Uninstall
+>
+> ```sh
+> nativemem mcp uninstall                       # remove the hub entry from every agent's MCP config
+> nativemem schedule uninstall                  # remove the hourly launchd sync (macOS)
+> rm -rf /Applications/nativemem.app            # the desktop app
+> rm -rf ~/.nativemem                           # state, ledger and backups (review backups first)
+> rm -rf ~/Library/Application\ Support/nativemem
+> security delete-generic-password -s nativemem # repeat until it reports no item: hub secrets
+> ```
+>
+> Agents keep working without nativemem: it never replaced their own files. Synced copies of memory,
+> skills and sessions stay where they were written; remove the ones you do not need.
+
+---
+
 <p align="center">
   <img src="site/assets/mark.svg" width="64" height="64" alt="nativemem">
 </p>
